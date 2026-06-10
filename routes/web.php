@@ -1,35 +1,20 @@
 <?php
 
+use App\Http\Controllers\IdeaController;
 use Illuminate\Support\Facades\Route;
 use App\Models\Idea;
 
 
-Route::get('/', function () {
-    $ideas = Idea::query()
-        ->when(request('state'), function($query, $state){
-            $query->where('state', $state);
-        })
-        ->get();
+Route::get('/ideas', [IdeaController::class, 'index']);
 
-    return view('ideas', [
-        'ideas' => $ideas
-    ]);
+Route::get('/ideas/create', [IdeaController::class, 'create']);
 
-});
+Route::post('/ideas', [IdeaController::class, 'store']);
 
-Route::post('/ideas', function () {
+Route::get('/ideas/{idea}', [IdeaController::class, 'show']);
 
-    $idea = Idea::create([
-        'description' => request('idea'),
-        'state' => 'pending'
-    ]);
+Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit']);
 
-    return redirect('/');
-});
+Route::patch('/ideas/{idea}', [IdeaController::class, 'update']);
 
-//temporary, not RESTful, just for testing
-Route::get('/delete-ideas', function () {
-    session()->forget('ideas');
-
-    return redirect('/');
-});
+Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy']);
