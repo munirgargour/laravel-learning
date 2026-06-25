@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Idea;
-use Illuminate\Http\Request;
+use App\Http\Requests\IdeaRequest;
 
 class IdeaController extends Controller
 {
@@ -29,12 +29,12 @@ class IdeaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-    $idea = Idea::create([
-        'description' => request('description'),
-        'state' => 'pending'
-    ]);
+    public function store(IdeaRequest $request) {
+
+        Idea::create([
+            'description' => request('description'),
+            'state' => 'pending',
+        ]);
     return redirect('/ideas');
     }
 
@@ -61,11 +61,8 @@ class IdeaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Idea $idea)
+    public function update(IdeaRequest $request, Idea $idea)
     {
-    $idea->update([
-        'description' => request('description'),
-    ]);
     return redirect("/ideas/{$idea->id}");
     }
 
